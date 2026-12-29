@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>دنتالیو | فروشگاه تخصصی تجهیزات و مواد مصرفی دندانپزشکی</title>
+  <meta name="description" content="تأمین تخصصی تجهیزات، ابزار و مواد مصرفی دندانپزشکی با تضمین اصالت و گارانتی معتبر در دنتالیو." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #2C99DA;
+      --primary-dark: #1f7ab3;
+      --primary-soft: rgba(44, 153, 218, 0.10);
+      --accent: #EB2F33;
+      --accent-dark: #c92226;
+      --bg: #F8FAFC;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius-lg: 24px;
+      --radius-md: 18px;
+      --radius-sm: 12px;
+      --shadow-sm: 0 6px 18px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 14px 34px rgba(44, 153, 218, 0.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Vazirmatn', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+    a { text-decoration: none; color: inherit; }
+    button { font-family: inherit; cursor: pointer; }
+    img { max-width: 100%; display: block; }
+    .container { width: min(1180px, 92%); margin: 0 auto; }
+
+    /* ===== Floating Pill Header (Ventura Style) ===== */
+    header {
+      padding: 16px 0 8px;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      pointer-events: none;
+    }
+    .nav-bar {
+      pointer-events: auto;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      border-radius: 999px;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 900;
+      font-size: 1.25rem;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+    .logo-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 1.1rem;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .nav-links a:hover { color: var(--primary); }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .search-icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      font-size: 1rem;
+      transition: 0.2s;
+    }
+    .search-icon-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .cart-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: 0.2s;
+      white-space: nowrap;
+    }
+    .cart-btn:hover { background: var(--primary-dark); }
+    .cart-pill {
+      background: rgba(255, 255, 255, 0.22);
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+    }
+
+    /* ===== 3D Scroll-Driven Video Hero ===== */
+    .hero-scroll-track {
+      position: relative;
+      height: 260vh; /* طول مسیر اسکرول برای حرکت نرم و سه‌بعدی داخل مطب */
+      background: #0f172a;
+    }
+    .hero-sticky {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      width: 100%;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 1200px;
+    }
+    .hero-video-wrapper {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      transform-origin: center center;
+      will-change: transform;
+      transform: scale(1) translateZ(0px);
+    }
+    .hero-video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(15, 23, 42, 0.48) 0%,
+        rgba(15, 23, 42, 0.25) 45%,
+        rgba(15, 23, 42, 0.62) 100%
+      );
+      pointer-events: none;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      color: #fff;
+      width: min(820px, 90%);
+      padding: 24px;
+      will-change: transform, opacity;
+      transition: opacity 0.1s linear;
+    }
+    .hero-content h1 {
+      font-size: clamp(1.85rem, 4.2vw, 3.2rem);
+      font-weight: 900;
+      line-height: 1.35;
+      margin-bottom: 14px;
+      text-shadow: 0 6px 24px rgba(15, 23, 42, 0.45);
+    }
+    .hero-content h1 span {
+      color: #60c4ff;
+    }
+    .hero-sub {
+      color: rgba(255, 255, 255, 0.92);
+      font-size: clamp(0.95rem, 1.4vw, 1.12rem);
+      max-width: 600px;
+      margin: 0 auto 24px;
+      text-shadow: 0 2px 12px rgba(15, 23, 42, 0.45);
+    }
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--primary);
+      color: #fff;
+      padding: 13px 32px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      box-shadow: 0 10px 28px rgba(44, 153, 218, 0.42);
+      transition: 0.25s;
+    }
+    .hero-cta:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+    }
+    .scroll-hint {
+      position: absolute;
+      bottom: 26px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 12;
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 0.82rem;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      pointer-events: none;
+    }
+    .scroll-mouse {
+      width: 24px;
+      height: 38px;
+      border: 2px solid rgba(255, 255, 255, 0.8);
+      border-radius: 999px;
+      display: flex;
+      justify-content: center;
+      padding-top: 6px;
+    }
+    .scroll-dot {
+      width: 4px;
+      height: 8px;
+      border-radius: 999px;
+      background: #fff;
+      animation: scrollPulse 1.5s infinite ease-in-out;
+    }
+    @keyframes scrollPulse {
+      0%, 100% { transform: translateY(0); opacity: 1; }
+      50% { transform: translateY(10px); opacity: 0.25; }
+    }
+
+    /* ===== Floating Stat Badges on Video ===== */
+    .hero-badges {
+      position: absolute;
+      bottom: 34px;
+      left: 0;
+      right: 0;
+      z-index: 11;
+      display: flex;
+      justify-content: space-between;
+      width: min(1180px, 92%);
+      margin: 0 auto;
+      pointer-events: none;
+    }
+    .float-badge {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      border-radius: 999px;
+      padding: 10px 18px;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.18);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .float-badge strong { color: var(--primary); font-size: 1.05rem; font-weight: 900; }
+    .float-badge.accent strong { color: var(--accent); }
+
+    /* ===== Main Content Wrapper ===== */
+    .main-content {
+      position: relative;
+      z-index: 20;
+      background: var(--bg);
+      border-radius: 36px 36px 0 0;
+      margin-top: -32px;
+      padding-top: 28px;
+      box-shadow: 0 -20px 50px rgba(15, 23, 42, 0.14);
+    }
+
+    /* ===== Overlapping Categories Banner ===== */
+    .categories-section { padding: 18px 0 54px; }
+    .categories-banner {
+      background: var(--primary);
+      border-radius: 28px;
+      padding: 26px 24px 66px;
+      text-align: center;
+      color: #fff;
+      box-shadow: 0 12px 30px rgba(44, 153, 218, 0.22);
+    }
+    .categories-banner h2 { font-size: 1.35rem; font-weight: 800; }
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      max-width: 980px;
+      margin: -46px auto 0;
+      padding: 0 12px;
+      position: relative;
+      z-index: 2;
+    }
+    .cat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 16px 14px 18px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+    .cat-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-md);
+    }
+    .cat-thumb {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      margin: 0 auto 12px;
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--bg);
+    }
+    .cat-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .cat-card h3 { font-size: 0.96rem; font-weight: 800; color: var(--text); }
+
+    /* ===== Discounted Products Row ===== */
+    .discount-section { padding: 24px 0 56px; }
+    .discount-wrap {
+      display: grid;
+      grid-template-columns: 245px 1fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+    .discount-box {
+      background: var(--accent);
+      color: #fff;
+      border-radius: var(--radius-lg);
+      padding: 28px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      box-shadow: 0 12px 28px rgba(235, 47, 51, 0.22);
+    }
+    .discount-box h2 { font-size: 1.5rem; font-weight: 900; line-height: 1.4; margin-bottom: 16px; }
+    .timer-row {
+      display: flex;
+      gap: 8px;
+      direction: ltr;
+      margin-bottom: 18px;
+    }
+    .timer-cell {
+      background: #fff;
+      color: var(--accent);
+      min-width: 44px;
+      padding: 7px 6px;
+      border-radius: 10px;
+      font-weight: 900;
+      font-size: 1rem;
+      line-height: 1.2;
+    }
+    .timer-cell small { display: block; font-size: 0.65rem; font-weight: 600; color: var(--muted); }
+    .discount-more {
+      color: #fff;
+      font-size: 0.86rem;
+      font-weight: 700;
+      border-bottom: 1px dashed rgba(255,255,255,0.75);
+      padding-bottom: 2px;
+    }
+
+    .products-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .product-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-sm);
+      transition: 0.2s;
+      position: relative;
+    }
+    .product-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+    .off-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 2;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      box-shadow: 0 4px 10px rgba(235, 47, 51, 0.28);
+    }
+    .product-img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 14px;
+      background: var(--bg);
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+    .product-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+    .product-card:hover .product-img img { transform: scale(1.04); }
+    .product-cat {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 4px;
+      display: inline-block;
+    }
+    .product-card h3 {
+      font-size: 0.92rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      line-height: 1.5;
+    }
+    .product-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      margin-top: auto;
+    }
+    .price-block del { display: block; font-size: 0.74rem; color: var(--muted); }
+    .price-block strong { font-size: 0.94rem; font-weight: 900; color: var(--text); }
+    .price-block small { font-size: 0.72rem; color: var(--muted); font-weight: 500; }
+    .add-icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: none;
+      background: var(--accent);
+      color: #fff;
+      font-size: 1.2rem;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      transition: 0.2s;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(235, 47, 51, 0.25);
+    }
+    .add-icon-btn:hover { background: var(--accent-dark); transform: scale(1.06); }
+
+    /* ===== Featured Spotlight Banner ===== */
+    .spotlight { padding: 16px 0 56px; }
+    .spotlight-box {
+      background: linear-gradient(110deg, #e0f2fe 0%, #ffffff 55%, #f8fafc 100%);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 36px 44px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: center;
+      gap: 32px;
+      box-shadow: var(--shadow-sm);
+    }
+    .spotlight-tag {
+      display: inline-block;
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 0.88rem;
+      margin-bottom: 8px;
+    }
+    .spotlight h2 { font-size: 1.8rem; font-weight: 900; margin-bottom: 12px; }
+    .spotlight p { color: var(--muted); font-size: 0.95rem; margin-bottom: 22px; max-width: 480px; }
+    .spotlight-visual {
+      border-radius: 22px;
+      overflow: hidden;
+      border: 3px solid #fff;
+      box-shadow: var(--shadow-md);
+      aspect-ratio: 4 / 3;
+      background: #fff;
+    }
+    .spotlight-visual img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* ===== Best Sellers / All Products ===== */
+    .bestsellers { padding: 10px 0 56px; }
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 22px;
+      gap: 12px;
+    }
+    .section-head h2 { font-size: 1.35rem; font-weight: 900; }
+    .pill-link {
+      background: var(--primary);
+      color: #fff;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+    .products-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    /* ===== Brands Strip ===== */
+    .brands { padding: 10px 0 64px; text-align: center; }
+    .brands h2 { font-size: 1.15rem; font-weight: 800; margin-bottom: 18px; color: var(--muted); }
+    .brands-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .brand-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      font-weight: 900;
+      font-size: 1.1rem;
+      color: var(--muted);
+      letter-spacing: 0.5px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* ===== Footer ===== */
+    footer {
+      background: #0f172a;
+      color: #cbd5e1;
+      padding: 46px 0 22px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 32px;
+      margin-bottom: 28px;
+    }
+    footer h4 { color: #fff; margin-bottom: 12px; font-size: 1rem; }
+    footer p, footer li { font-size: 0.88rem; color: #94a3b8; list-style: none; margin-bottom: 6px; }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding-top: 16px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: #94a3b8;
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 992px) {
+      .nav-links { display: none; }
+      .categories-grid { grid-template-columns: repeat(2, 1fr); }
+      .discount-wrap { grid-template-columns: 1fr; }
+      .products-row { grid-template-columns: repeat(2, 1fr); }
+      .products-grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .spotlight-box { grid-template-columns: 1fr; text-align: center; padding: 28px 20px; }
+      .spotlight p { margin: 0 auto 20px; }
+      .hero-badges { display: none; }
+      .brands-row { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .products-row, .products-grid-4 { grid-template-columns: 1fr; }
+      .nav-bar { border-radius: 18px; padding: 10px 14px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Pill Header -->
+  <header>
+    <div class="container">
+      <div class="nav-bar">
+        <a href="#" class="logo">
+          <span class="logo-icon">🦷</span>
+          <span>دنتالیو</span>
+        </a>
+        <nav class="nav-links">
+          <a href="#categories">دسته‌بندی‌ها</a>
+          <a href="#discounts">پیشنهاد ویژه</a>
+          <a href="#bestsellers">محصولات پرفروش</a>
+          <a href="#contact">تماس با ما</a>
+        </nav>
+        <div class="nav-actions">
+          <button class="search-icon-btn" title="جستجو" onclick="alert('جستجوی سریع آماده اتصال است.')">🔍</button>
+          <button class="cart-btn" onclick="alertCart()">
+            <span>سبد خرید</span>
+            <span class="cart-pill" id="cartCount">۰</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 3D Scroll-Driven Video Hero -->
+  <section class="hero-scroll-track" id="heroTrack">
+    <div class="hero-sticky">
+      <div class="hero-video-wrapper" id="heroVideoWrapper">
+        <video
+          id="heroVideo"
+          class="hero-video"
+          src="hero-video.mp4"
+          poster="unit.jpg"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="auto"
+        ></video>
+      </div>
+      <div class="hero-overlay"></div>
+
+      <div class="hero-content" id="heroContent">
+        <h1>انتخاب مطمئن مطب‌ها و <span>کلینیک‌های مدرن</span></h1>
+        <p class="hero-sub">تأمین تخصصی یونیت، اتوکلاو، ابزارهای چرخشی و مواد مصرفی دندانپزشکی با گارانتی معتبر و ارسال سریع به سراسر کشور.</p>
+        <a href="#bestsellers" class="hero-cta">مشاهده محصولات ←</a>
+      </div>
+
+      <div class="hero-badges" id="heroBadges">
+        <div class="float-badge">
+          <strong>+۴۵۰</strong>
+          <span>کلینیک و مطب فعال</span>
+        </div>
+        <div class="float-badge accent">
+          <strong>+۱,۲۰۰</strong>
+          <span>محصول تخصصی متنوع</span>
+        </div>
+      </div>
+
+      <div class="scroll-hint" id="scrollHint">
+        <div class="scroll-mouse"><span class="scroll-dot"></span></div>
+        <span>برای ورود به مطب اسکرول کنید</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <!-- Overlapping Categories -->
+    <section class="categories-section" id="categories">
+      <div class="container">
+        <div class="categories-banner">
+          <h2>دسته‌بندی محصولات</h2>
+        </div>
+        <div class="categories-grid">
+          <div class="cat-card" onclick="scrollToProducts()">
+            <div class="cat-thumb"><img src="unit.jpg" alt="یونیت و تجهیزات کلینیکال" /></div>
+            <h3>یونیت و تجهیزات</h3>
+          </div>
+          <div class="cat-card" onclick="scrollToProducts()">
+            <div class="cat-thumb"><img src="autoclave.jpg" alt="استریلیزاسیون و اتوکلاو" /></div>
+            <h3>استریلیزاسیون</h3>
+          </div>
+          <div class="cat-card" onclick="scrollToProducts()">
+            <div class="cat-thumb"><img src="hand-tools.jpg" alt="ابزارهای دستی و جراحی" /></div>
+            <h3>ابزارهای دستی</h3>
+          </div>
+          <div class="cat-card" onclick="scrollToProducts()">
+            <div class="cat-thumb"><img src="consumables-set.jpg" alt="مواد مصرفی و ترمیمی" /></div>
+            <h3>مواد مصرفی</h3>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Discounted Products with Countdown -->
+    <section class="discount-section" id="discounts">
+      <div class="container">
+        <div class="discount-wrap">
+          <div class="discount-box">
+            <h2>محصولات<br/>تخفیف‌دار</h2>
+            <div class="timer-row">
+              <div class="timer-cell"><span id="t-sec">۴۵</span><small>ثانیه</small></div>
+              <div class="timer-cell"><span id="t-min">۲۸</span><small>دقیقه</small></div>
+              <div class="timer-cell"><span id="t-hr">۱۱</span><small>ساعت</small></div>
+            </div>
+            <a href="#bestsellers" class="discount-more">مشاهده همه تخفیف‌ها ←</a>
+          </div>
+
+          <div class="products-row" id="discountGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Spotlight -->
+    <section class="spotlight">
+      <div class="container">
+        <div class="spotlight-box">
+          <div>
+            <span class="spotlight-tag">پیشنهاد ویژه کلینیک‌ها</span>
+            <h2>اتوکلاوهای کلاس B سری حرفه‌ای</h2>
+            <p>استریلیزاسیون کامل با استاندارد اروپا، مخزن ۲۳ لیتری، پرینتر حرارتی داخلی و ۱۸ ماه گارانتی معتبر شرکتی همراه با نصب و راه‌اندازی در محل.</p>
+            <a href="#bestsellers" class="hero-cta" style="margin-bottom:0;">مشاهده مشخصات ←</a>
+          </div>
+          <div class="spotlight-visual">
+            <img src="autoclave.jpg" alt="اتوکلاو رومیزی ۲۳ لیتری کلاس B" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Best Sellers / Full Catalog -->
+    <section class="bestsellers" id="bestsellers">
+      <div class="container">
+        <div class="section-head">
+          <h2>محصولات پرفروش</h2>
+          <a href="#categories" class="pill-link">مشاهده همه</a>
+        </div>
+        <div class="products-grid-4" id="bestsellersGrid"></div>
+      </div>
+    </section>
+
+    <!-- Brands -->
+    <section class="brands">
+      <div class="container">
+        <h2>برندهای معتبر همکار</h2>
+        <div class="brands-row">
+          <div class="brand-item">NSK</div>
+          <div class="brand-item">3M ESPE</div>
+          <div class="brand-item">Dentsply</div>
+          <div class="brand-item">Woodpecker</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer id="contact">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>دنتالیو (Dentalio)</h4>
+          <p>مرجع تخصصی فروش تجهیزات، مواد مصرفی و ابزارهای دندانپزشکی برای مطب‌ها، کلینیک‌ها و لابراتوارها.</p>
+        </div>
+        <div>
+          <h4>دسترسی سریع</h4>
+          <ul>
+            <li><a href="#categories">دسته‌بندی محصولات</a></li>
+            <li><a href="#discounts">پیشنهادهای تخفیف‌دار</a></li>
+            <li><a href="#bestsellers">محصولات پرفروش</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>اطلاعات تماس</h4>
+          <ul>
+            <li>تلفن: ۰۲۱-۸۸۰۰۰۰۰۰</li>
+            <li>ایمیل: info@dentalio.ir</li>
+            <li>آدرس: تهران، خیابان ولیعصر</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">© ۱۴۰۵ دنتالیو — تمامی حقوق محفوظ است.</div>
+    </div>
+  </footer>
+
+  <script>
+    // ===== 3D Scroll-Driven Video Logic =====
+    const heroTrack = document.getElementById("heroTrack");
+    const heroVideo = document.getElementById("heroVideo");
+    const heroVideoWrapper = document.getElementById("heroVideoWrapper");
+    const heroContent = document.getElementById("heroContent");
+    const heroBadges = document.getElementById("heroBadges");
+    const scrollHint = document.getElementById("scrollHint");
+
+    let videoDuration = 0;
+    let isScrolling = false;
+    let scrollTimeout;
+    let targetTime = 0;
+
+    heroVideo.addEventListener("loadedmetadata", () => {
+      videoDuration = heroVideo.duration || 8;
+    });
+
+    function updateHeroOnScroll() {
+      const rect = heroTrack.getBoundingClientRect();
+      const maxScroll = heroTrack.offsetHeight - window.innerHeight;
+      if (maxScroll <= 0) return;
+
+      const scrolled = Math.min(Math.max(-rect.top, 0), maxScroll);
+      const progress = scrolled / maxScroll; // 0 تا 1
+
+      // جلوه سه‌بعدی ورود به مطب (زوم و پرسپکتیو بسیار نرم)
+      const scale = 1 + progress * 0.22;
+      const translateZ = progress * 80;
+      const rotateX = progress * 1.5;
+      heroVideoWrapper.style.transform = `scale(${scale.toFixed(4)}) translateZ(${translateZ.toFixed(1)}px) rotateX(${rotateX.toFixed(2)}deg)`;
+
+      // محو شدن نرم متن و بج‌ها هنگام ورود به مطب
+      const contentFade = Math.max(0, 1 - progress * 2.1);
+      const contentLift = progress * -55;
+      heroContent.style.opacity = contentFade.toFixed(3);
+      heroContent.style.transform = `translateY(${contentLift.toFixed(1)}px) scale(${(1 + progress * 0.08).toFixed(3)})`;
+      heroBadges.style.opacity = contentFade.toFixed(3);
+      scrollHint.style.opacity = Math.max(0, 1 - progress * 4).toFixed(3);
+
+      // همگام‌سازی ویدیو با اسکرول کاربر
+      if (scrolled > 5 && videoDuration > 0) {
+        if (!heroVideo.paused) heroVideo.pause();
+        targetTime = progress * Math.max(0, videoDuration - 0.05);
+        if (Math.abs(heroVideo.currentTime - targetTime) > 0.03) {
+          heroVideo.currentTime = targetTime;
+        }
+      } else if (scrolled <= 5 && heroVideo.paused) {
+        heroVideo.play().catch(() => {});
+      }
+    }
+
+    let ticking = false;
+    window.addEventListener("scroll", () => {
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          updateHeroOnScroll();
+          ticking = false;
+        });
+        ticking = true;
+      }
+    }, { passive: true });
+
+    // ===== Products & Cart =====
+    const discounted = [
+      { id: 1, name: "دستگاه لایت کیور LED بی‌سیم", cat: "تجهیزات ترمیمی", price: 4800000, old: 5600000, off: "۱۴٪", img: "light-cure.jpg" },
+      { id: 2, name: "ست فایل روتاری اندودانتیکس (۶ عددی)", cat: "اندودانتیکس", price: 2450000, old: 2900000, off: "۱۵٪", img: "rotary-files.jpg" },
+      { id: 3, name: "کامپوزیت نانو هیبرید (شید A1/A2/A3)", cat: "مواد مصرفی", price: 1250000, old: 1480000, off: "۱۵٪", img: "composite.jpg" }
+    ];
+
+    const bestsellers = [
+      { id: 4, name: "یونیت دندانپزشکی تمام اتوماتیک", cat: "تجهیزات کلینیکال", price: 185000000, img: "unit.jpg" },
+      { id: 5, name: "اتوکلاو رومیزی ۲۳ لیتری کلاس B", cat: "استریلیزاسیون", price: 68500000, img: "autoclave.jpg" },
+      { id: 6, name: "دستگاه رادیوگرافی پرتابل و سنسور RVG", cat: "تصویربرداری", price: 52000000, img: "rvg-xray.jpg" },
+      { id: 7, name: "کیت ایمپلنت دندانپزشکی (فیکسچر و اباتمنت)", cat: "ایمپلنت", price: 18900000, img: "implant-kit.jpg" },
+      { id: 8, name: "قلم و سری جرم‌گیری اولتراسونیک", cat: "ابزارهای دستی", price: 4200000, img: "scaler-tips.jpg" },
+      { id: 9, name: "سینی ابزارهای دستی و جراحی استیل", cat: "ابزارهای جراحی", price: 6800000, img: "hand-tools.jpg" },
+      { id: 10, name: "ست کامل ارتودنسی (براکت و پنس)", cat: "ارتودنسی", price: 7500000, img: "orthodontics.jpg" },
+      { id: 11, name: "دستکش معاینه نیتریل آبی (۱۰۰ عددی)", cat: "مواد مصرفی", price: 320000, img: "gloves.jpg" }
+    ];
+
+    const allProducts = [...discounted, ...bestsellers];
+    let cart = [];
+    const fmt = n => n.toLocaleString("fa-IR");
+
+    document.getElementById("discountGrid").innerHTML = discounted.map(p => `
+      <article class="product-card">
+        <span class="off-badge">${p.off} تخفیف</span>
+        <div>
+          <div class="product-img"><img src="${p.img}" alt="${p.name}" loading="lazy" /></div>
+          <span class="product-cat">${p.cat}</span>
+          <h3>${p.name}</h3>
+        </div>
+        <div class="product-foot">
+          <div class="price-block">
+            <del>${fmt(p.old)}</del>
+            <strong>${fmt(p.price)}</strong> <small>تومان</small>
+          </div>
+          <button class="add-icon-btn" onclick="addToCart(${p.id})" title="افزودن به سبد">+</button>
+        </div>
+      </article>
+    `).join("");
+
+    document.getElementById("bestsellersGrid").innerHTML = bestsellers.map(p => `
+      <article class="product-card">
+        <div>
+          <div class="product-img"><img src="${p.img}" alt="${p.name}" loading="lazy" /></div>
+          <span class="product-cat">${p.cat}</span>
+          <h3>${p.name}</h3>
+        </div>
+        <div class="product-foot">
+          <div class="price-block">
+            <strong>${fmt(p.price)}</strong> <small>تومان</small>
+          </div>
+          <button class="add-icon-btn" onclick="addToCart(${p.id})" title="افزودن به سبد">+</button>
+        </div>
+      </article>
+    `).join("");
+
+    function addToCart(id) {
+      cart.push(allProducts.find(p => p.id === id));
+      document.getElementById("cartCount").textContent = fmt(cart.length);
+    }
+
+    function alertCart() {
+      if (!cart.length) { alert("سبد خرید شما خالی است."); return; }
+      const total = cart.reduce((s, i) => s + i.price, 0);
+      alert(`تعداد کالاها: ${fmt(cart.length)}\nجمع کل: ${fmt(total)} تومان`);
+    }
+
+    function scrollToProducts() {
+      document.getElementById("bestsellers").scrollIntoView({ behavior: "smooth" });
+    }
+  </script>
+</body>
+</html>
