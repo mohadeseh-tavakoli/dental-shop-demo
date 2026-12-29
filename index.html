@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>دنتالیو | فروشگاه تخصصی تجهیزات و مواد مصرفی دندانپزشکی</title>
+  <meta name="description" content="تأمین تخصصی تجهیزات، ابزار و مواد مصرفی دندانپزشکی با تضمین اصالت و گارانتی معتبر در دنتالیو." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-light: #ccfbf1;
+      --accent: #0ea5e9;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 16px;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+      --shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.04);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Vazirmatn', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: min(1200px, 92%);
+      margin: 0 auto;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 76px;
+      gap: 20px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.4rem;
+      color: var(--primary-dark);
+    }
+
+    .logo-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 1.2rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .cart-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border: none;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .cart-btn:hover {
+      background: #99f6e4;
+    }
+
+    .cart-count {
+      background: var(--primary-dark);
+      color: #fff;
+      min-width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      display: inline-grid;
+      place-items: center;
+      font-size: 0.75rem;
+      padding: 0 6px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 72px 0 64px;
+      background: radial-gradient(circle at top left, rgba(14, 165, 233, 0.08), transparent 40%),
+                  radial-gradient(circle at bottom right, rgba(15, 118, 110, 0.1), transparent 45%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: center;
+      gap: 48px;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.9rem, 3.6vw, 2.9rem);
+      font-weight: 800;
+      line-height: 1.35;
+      margin-bottom: 18px;
+      color: var(--text);
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      margin-bottom: 28px;
+      max-width: 560px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 26px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border: none;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(15, 118, 110, 0.22);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .hero-card {
+      background: var(--surface);
+      border-radius: 24px;
+      padding: 32px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .stat-box {
+      background: var(--bg);
+      border-radius: 16px;
+      padding: 18px;
+      border: 1px solid var(--border);
+    }
+
+    .stat-box strong {
+      display: block;
+      font-size: 1.45rem;
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+
+    .stat-box span {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* Sections */
+    section {
+      padding: 72px 0;
+    }
+
+    .section-head {
+      text-align: center;
+      margin-bottom: 42px;
+    }
+
+    .section-head h2 {
+      font-size: 1.75rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    /* Categories */
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .cat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .cat-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-3px);
+    }
+
+    .cat-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      display: grid;
+      place-items: center;
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+
+    .cat-card h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .cat-card span {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* Filters */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 32px;
+    }
+
+    .filter-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Products */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
+    }
+
+    .product-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-sm);
+      transition: 0.2s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+    }
+
+    .product-thumb {
+      height: 150px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #f1f5f9, #e2e8f0);
+      display: grid;
+      place-items: center;
+      font-size: 2.5rem;
+      margin-bottom: 16px;
+    }
+
+    .product-cat {
+      font-size: 0.78rem;
+      color: var(--primary);
+      font-weight: 600;
+      margin-bottom: 6px;
+      display: inline-block;
+    }
+
+    .product-card h3 {
+      font-size: 0.98rem;
+      font-weight: 700;
+      line-height: 1.5;
+      margin-bottom: 14px;
+    }
+
+    .product-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      margin-top: auto;
+    }
+
+    .price {
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+
+    .price small {
+      font-weight: 500;
+      color: var(--muted);
+      font-size: 0.75rem;
+    }
+
+    .add-btn {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border: none;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .add-btn:hover {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    /* Features */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .feature-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px 22px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .feature-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      display: grid;
+      place-items: center;
+      font-size: 1.5rem;
+      margin: 0 auto 14px;
+    }
+
+    .feature-card h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .feature-card p {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    /* Footer */
+    footer {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 56px 0 24px;
+      margin-top: 40px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 36px;
+      margin-bottom: 36px;
+    }
+
+    footer h4 {
+      color: #fff;
+      font-size: 1.05rem;
+      margin-bottom: 14px;
+    }
+
+    footer p, footer li {
+      color: #94a3b8;
+      font-size: 0.9rem;
+      margin-bottom: 8px;
+      list-style: none;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 18px;
+      text-align: center;
+      font-size: 0.84rem;
+      color: #94a3b8;
+    }
+
+    /* Responsive */
+    @media (max-width: 992px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .categories-grid { grid-template-columns: repeat(2, 1fr); }
+      .products-grid { grid-template-columns: repeat(2, 1fr); }
+      .features-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 600px) {
+      .nav-links { display: none; }
+      .categories-grid,
+      .products-grid,
+      .features-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo">
+        <span class="logo-badge">🦷</span>
+        <span>دنتالیو</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#categories">دسته‌بندی‌ها</a>
+        <a href="#products">محصولات</a>
+        <a href="#features">مزایای ما</a>
+        <a href="#contact">تماس با ما</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="cart-btn" onclick="alertCart()">
+          <span>سبد خرید</span>
+          <span class="cart-count" id="cartCount">۰</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="hero-tag">تضمین اصالت و گارانتی معتبر</span>
+        <h1>تأمین تخصصی تجهیزات و مواد مصرفی دندانپزشکی</h1>
+        <p>انتخاب مطمئن کلینیک‌ها، مطب‌ها و لابراتوارهای دندانپزشکی در سراسر کشور با ارسال سریع، قیمت رقابتی و پشتیبانی تخصصی.</p>
+        <div class="hero-buttons">
+          <a href="#products" class="btn btn-primary">مشاهده محصولات</a>
+          <a href="#contact" class="btn btn-outline">مشاوره تخصصی خرید</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <h3 style="margin-bottom: 6px; font-weight: 800;">همراه تخصصی مطب و کلینیک شما</h3>
+        <p style="font-size: 0.9rem; color: var(--muted);">تجهیزات استاندارد از برندهای معتبر جهانی</p>
+        <div class="hero-stats">
+          <div class="stat-box">
+            <strong>+۱,۲۰۰</strong>
+            <span>تنوع کالایی تخصصی</span>
+          </div>
+          <div class="stat-box">
+            <strong>+۴۵۰</strong>
+            <span>کلینیک و مطب فعال</span>
+          </div>
+          <div class="stat-box">
+            <strong>۲۴ ساعته</strong>
+            <span>ثبت سفارش آنلاین</span>
+          </div>
+          <div class="stat-box">
+            <strong>۱۰۰٪</strong>
+            <span>ضمانت اصالت کالا</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories -->
+  <section id="categories">
+    <div class="container">
+      <div class="section-head">
+        <h2>دسته‌بندی‌های اصلی محصولات</h2>
+        <p>دسترسی سریع به تجهیزات کلینیکال، ابزارها و مواد مصرفی</p>
+      </div>
+      <div class="categories-grid">
+        <div class="cat-card" onclick="filterProducts('تجهیزات کلینیکال')">
+          <div class="cat-icon">🪑</div>
+          <div>
+            <h3>یونیت و تجهیزات کلینیکال</h3>
+            <span>یونیت، تابوره و کمپرسور</span>
+          </div>
+        </div>
+        <div class="cat-card" onclick="filterProducts('مواد مصرفی و ترمیمی')">
+          <div class="cat-icon">🧪</div>
+          <div>
+            <h3>مواد مصرفی و ترمیمی</h3>
+            <span>کامپوزیت، باندینگ و اسید اچ</span>
+          </div>
+        </div>
+        <div class="cat-card" onclick="filterProducts('ابزارهای چرخشی')">
+          <div class="cat-icon">⚙️</div>
+          <div>
+            <h3>ابزارهای دستی و جراحی</h3>
+            <span>آنگل، توربین و هندپیس</span>
+          </div>
+        </div>
+        <div class="cat-card" onclick="filterProducts('استریلیزاسیون')">
+          <div class="cat-icon">🧼</div>
+          <div>
+            <h3>تجهیزات استریلیزاسیون</h3>
+            <span>اتوکلاو کلاس B و پکینگ</span>
+          </div>
+        </div>
+        <div class="cat-card" onclick="filterProducts('تصویربرداری')">
+          <div class="cat-icon">🖥️</div>
+          <div>
+            <h3>رادیوگرافی و تصویربرداری</h3>
+            <span>سنسور RVG و فسفرپلیت</span>
+          </div>
+        </div>
+        <div class="cat-card" onclick="filterProducts('تجهیزات ترمیمی')">
+          <div class="cat-icon">💡</div>
+          <div>
+            <h3>ارتودنسی و اندودانتیکس</h3>
+            <span>لایت کیور، روتاری و اپکس</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Products -->
+  <section id="products" style="padding-top: 24px;">
+    <div class="container">
+      <div class="section-head">
+        <h2>محصولات منتخب فروشگاه</h2>
+        <p>قیمت‌های به‌روز و تضمین‌شده همراه با گارانتی اصالت</p>
+      </div>
+
+      <div class="filter-bar">
+        <button class="filter-btn active" onclick="filterProducts('همه', this)">همه محصولات</button>
+        <button class="filter-btn" onclick="filterProducts('تجهیزات کلینیکال', this)">تجهیزات کلینیکال</button>
+        <button class="filter-btn" onclick="filterProducts('استریلیزاسیون', this)">استریلیزاسیون</button>
+        <button class="filter-btn" onclick="filterProducts('مواد مصرفی و ترمیمی', this)">مواد مصرفی</button>
+        <button class="filter-btn" onclick="filterProducts('ابزارهای چرخشی', this)">ابزارهای چرخشی</button>
+        <button class="filter-btn" onclick="filterProducts('تصویربرداری', this)">تصویربرداری</button>
+      </div>
+
+      <div class="products-grid" id="productsGrid"></div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section id="features">
+    <div class="container">
+      <div class="section-head">
+        <h2>چرا دنتالیو را انتخاب کنید؟</h2>
+        <p>استانداردهای ما برای یک خرید مطمئن و حرفه‌ای</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🛡️</div>
+          <h3>تضمین اصالت کالا</h3>
+          <p>ارائه برگه گارانتی معتبر و شناسه اصالت برای تمامی تجهیزات</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🚚</div>
+          <h3>ارسال سریع و ایمن</h3>
+          <p>ارسال به سراسر کشور با بسته‌بندی ضدضربه و مطمئن</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">💬</div>
+          <h3>مشاوره تخصصی</h3>
+          <p>راهنمایی قبل از خرید توسط کارشناسان مجرب تجهیزات پزشکی</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🔧</div>
+          <h3>خدمات پس از فروش</h3>
+          <p>نصب، راه‌اندازی در محل و تأمین قطعات یدکی اصلی</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="contact">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>دنتالیو (Dentalio)</h4>
+          <p>مرجع تخصصی فروش تجهیزات، مواد مصرفی و ابزارهای دندانپزشکی برای مطب‌ها، کلینیک‌ها و لابراتوارها در سراسر کشور.</p>
+        </div>
+        <div>
+          <h4>دسترسی سریع</h4>
+          <ul>
+            <li><a href="#categories">دسته‌بندی محصولات</a></li>
+            <li><a href="#products">لیست قیمت تجهیزات</a></li>
+            <li><a href="#features">مزایای رقابتی</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>اطلاعات تماس</h4>
+          <ul>
+            <li>تلفن: ۰۲۱-۸۸۰۰۰۰۰۰</li>
+            <li>ایمیل: info@dentalio.ir</li>
+            <li>آدرس: تهران، خیابان ولیعصر، مرکز تجهیزات پزشکی</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        © ۲۰۲۵ دنتالیو — تمامی حقوق محفوظ است.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const products = [
+      { id: 1, name: "یونیت دندانپزشکی تمام اتوماتیک مدل D-300", category: "تجهیزات کلینیکال", price: 185000000, icon: "🪑" },
+      { id: 2, name: "اتوکلاو رومیزی ۲۳ لیتری کلاس B", category: "استریلیزاسیون", price: 68500000, icon: "🧼" },
+      { id: 3, name: "دستگاه لایت کیور LED بی‌سیم", category: "تجهیزات ترمیمی", price: 4800000, icon: "💡" },
+      { id: 4, name: "کامپوزیت نانو هیبرید (سرنگ ۴ گرمی)", category: "مواد مصرفی و ترمیمی", price: 1250000, icon: "🧪" },
+      { id: 5, name: "آنگل ایمپلنت ۲۰:۱ نوردار", category: "ابزارهای چرخشی", price: 9900000, icon: "⚙️" },
+      { id: 6, name: "توربین دندانپزشکی بوش‌دار استاندارد", category: "ابزارهای چرخشی", price: 3600000, icon: "🔧" },
+      { id: 7, name: "سنسور رادیوگرافی دیجیتال RVG سایز ۱", category: "تصویربرداری", price: 52000000, icon: "🖥️" },
+      { id: 8, name: "اسید اچ ۳۷ درصد (پک ۲ عددی)", category: "مواد مصرفی و ترمیمی", price: 320000, icon: "🧴" }
+    ];
+
+    let cart = [];
+
+    function formatPrice(num) {
+      return num.toLocaleString("fa-IR");
+    }
+
+    function renderProducts(list) {
+      const grid = document.getElementById("productsGrid");
+      grid.innerHTML = list.map(item => `
+        <article class="product-card">
+          <div>
+            <div class="product-thumb">${item.icon}</div>
+            <span class="product-cat">${item.category}</span>
+            <h3>${item.name}</h3>
+          </div>
+          <div class="product-footer">
+            <div class="price">${formatPrice(item.price)} <small>تومان</small></div>
+            <button class="add-btn" onclick="addToCart(${item.id})">+ افزودن</button>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function filterProducts(category, btnEl) {
+      if (btnEl) {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btnEl.classList.add("active");
+      }
+      const filtered = category === "همه" ? products : products.filter(p => p.category === category);
+      renderProducts(filtered);
+      document.getElementById("products").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function addToCart(id) {
+      const item = products.find(p => p.id === id);
+      cart.push(item);
+      document.getElementById("cartCount").textContent = cart.length.toLocaleString("fa-IR");
+    }
+
+    function alertCart() {
+      if (cart.length === 0) {
+        alert("سبد خرید شما خالی است.");
+        return;
+      }
+      const total = cart.reduce((sum, item) => sum + item.price, 0);
+      alert(`تعداد کالاها: ${cart.length.toLocaleString("fa-IR")}\nجمع کل: ${formatPrice(total)} تومان`);
+    }
+
+    renderProducts(products);
+  </script>
+</body>
+</html>
